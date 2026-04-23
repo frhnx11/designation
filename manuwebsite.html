@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="designation is a playful, beginner-first design learning space with short visual lessons, interactive mini-games, and progress tracking.">
+  <meta name="theme-color" content="#6CBBC1">
+  <title>designation | Design Learning for Beginners</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23D40E7A'/%3E%3Cstop offset='1' stop-color='%23F29E21'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%236CBBC1'/%3E%3Ctext x='50%25' y='56%25' font-family='Poppins,sans-serif' font-size='38' font-weight='700' fill='url(%23g)' text-anchor='middle' dominant-baseline='middle'%3Ed%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/hk-modular.woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mint: #6CBBC1;
+      --mint-deep: #4FA0A7;
+      --berry: #D40E7A;
+      --berry-deep: #A60B60;
+      --orange: #F29E21;
+      --ink: #555351;
+      --ink-soft: rgba(85, 83, 81, 0.72);
+      --paper: #E8EEEE;
+      --white: #FFFFFF;
+      --shadow: 0 20px 50px rgba(85, 83, 81, 0.12);
+      --shadow-lift: 0 28px 60px rgba(85, 83, 81, 0.18);
+      --shadow-soft: 0 10px 30px rgba(85, 83, 81, 0.08);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --max-width: 1180px;
+      --heading-font: "HK Modular", "Poppins", sans-serif;
+      --body-font: "Poppins", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --transition-fast: 180ms var(--ease);
+      --transition-med: 320ms var(--ease);
+      --ring: #8FD4DA;
+      --gradient-brand: linear-gradient(135deg, var(--berry), var(--orange));
+      --gradient-mint: linear-gradient(135deg, #73d4dc, #4ea6ae);
+    }
+
+    @font-face {
+      font-family: "HK Modular";
+      src: local("HK Modular"),
+           url("fonts/hk-modular.woff2") format("woff2"),
+           url("fonts/hk-modular.woff") format("woff"),
+           url("fonts/hk-modular.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--body-font);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(108, 187, 193, 0.28), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(212, 14, 122, 0.18), transparent 18%),
+        linear-gradient(180deg, var(--paper) 0%, var(--white) 52%, #FFF7FB 100%);
+    }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img, object, svg { display: block; max-width: 100%; }
+
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    .sr-only {
+      position: absolute !important; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap; border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    .page-shell { width: min(var(--max-width), calc(100% - 32px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(255,255,255,0.8);
+      border-bottom: 1px solid rgba(85,83,81,0.08);
+    }
+    .header-row {
+      min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand-lockup {
+      display: inline-flex; align-items: center;
+      transition: transform var(--transition-fast);
+    }
+    .brand-lockup:hover { transform: translateY(-1px); }
+    .brand-wordmark {
+      font-family: var(--heading-font);
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .brand-wordmark span {
+      background: var(--gradient-brand);
+      background-clip: text; -webkit-background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+    }
+
+    h1, h2, h3 { font-family: var(--heading-font); letter-spacing: 0.02em; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--berry);
+    }
+
+    .main-nav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .main-nav button {
+      position: relative;
+      border: 0; background: transparent; padding: 12px 18px; border-radius: 999px;
+      font: inherit; font-weight: 600; font-size: 1.08rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--ink);
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+    .main-nav button svg { width: 20px; height: 20px; stroke: currentColor; flex: none; }
+    .main-nav button:hover { background: rgba(108, 187, 193, 0.16); }
+    .main-nav button.active { background: rgba(108, 187, 193, 0.2); color: var(--berry-deep); }
+    .main-nav button.active::after {
+      content: ""; position: absolute; left: 28%; right: 28%; bottom: 6px;
+      height: 3px; border-radius: 3px; background: var(--gradient-brand);
+    }
+    .nav-auth-button { padding: 9px 14px !important; font-size: 0.92rem; min-height: 40px; }
+    .nav-auth-button.active::after { display: none; }
+
+    .nav-toggle {
+      display: none;
+      border: 0; background: rgba(108,187,193,0.18); color: var(--ink);
+      width: 44px; height: 44px; border-radius: 14px;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .nav-toggle svg { width: 22px; height: 22px; }
+
+    .section { padding: 28px 0 56px; }
+    .hero { padding: 56px 0 28px; }
+    .hero-grid, .split-grid, .spotlight-grid {
+      display: grid; gap: 28px; align-items: stretch;
+    }
+    .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+    .split-grid { grid-template-columns: 1fr 1fr; }
+    .spotlight-grid { grid-template-columns: 0.95fr 1.05fr; }
+
+    .hero-copy, .panel, .feature-card, .lesson-card, .activity-panel, .stat-card {
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(85,83,81,0.08);
+      box-shadow: var(--shadow);
+      transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-med);
+    }
+    .feature-card:hover, .lesson-card:hover, .activity-panel:hover, .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+      border-color: rgba(108, 187, 193, 0.35);
+    }
+
+    .hero-copy, .panel, .activity-panel { padding: 28px; }
+    .hero-copy {
+      position: relative; overflow: hidden;
+    }
+    .hero-copy::before {
+      content: ""; position: absolute; top: -70px; left: -60px;
+      width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,187,193,0.35), transparent 70%);
+      filter: blur(8px);
+      animation: float-a 9s var(--ease) infinite alternate;
+      pointer-events: none;
+    }
+    .hero-copy::after {
+      content: ""; position: absolute; inset: auto -40px -40px auto;
+      width: 200px; height: 200px; border-radius: 44px;
+      background: linear-gradient(135deg, rgba(108,187,193,0.32), rgba(242,158,33,0.32));
+      transform: rotate(22deg);
+      animation: float-b 11s var(--ease) infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes float-a {
+      0% { transform: translate(0,0) scale(1); }
+      100% { transform: translate(20px, 14px) scale(1.08); }
+    }
+    @keyframes float-b {
+      0% { transform: rotate(22deg) translate(0,0); }
+      100% { transform: rotate(18deg) translate(-18px, -12px); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.7rem, 5vw, 5.6rem);
+      line-height: 1;
+      margin: 12px 0 16px;
+      position: relative; z-index: 1;
+    }
+    .hero h1 span {
+      background: var(--gradient-brand);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-copy > * { position: relative; z-index: 1; }
+    .hero p, .panel p, .feature-card p, .lesson-card p, .activity-panel p {
+      line-height: 1.7; font-size: 1rem;
+    }
+
+    .cta-row, .pill-row, .filter-row, .lesson-actions, .meta-row, .auth-actions {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+
+    .primary-button, .ghost-button, .quiz-option, .filter-chip {
+      border: 0; cursor: pointer; font: inherit;
+      transition: transform var(--transition-fast), box-shadow var(--transition-med), background var(--transition-fast), color var(--transition-fast);
+      font-weight: 600;
+    }
+    .primary-button, .ghost-button, .quiz-option {
+      border-radius: 999px; padding: 14px 22px;
+      min-height: 48px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .primary-button {
+      position: relative; overflow: hidden;
+      background: var(--gradient-brand);
+      color: var(--white);
+      box-shadow: 0 16px 28px rgba(212, 14, 122, 0.22);
+    }
+    .primary-button::before {
+      content: ""; position: absolute; top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255,255,255,0.55), transparent);
+      transform: skewX(-20deg);
+      transition: left 620ms var(--ease);
+    }
+    .primary-button:hover::before { left: 140%; }
+    .primary-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 40px rgba(212, 14, 122, 0.28);
+    }
+    .ghost-button, .quiz-option {
+      background: rgba(108, 187, 193, 0.14);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(108, 187, 193, 0.0);
+    }
+    .ghost-button:hover, .quiz-option:hover {
+      transform: translateY(-2px);
+      background: rgba(108, 187, 193, 0.22);
+      box-shadow: inset 0 0 0 1px rgba(108, 187, 193, 0.45);
+    }
+    .filter-chip:hover { transform: translateY(-2px); }
+    .primary-button:active, .ghost-button:active, .quiz-option:active, .filter-chip:active { transform: translateY(0) scale(0.98); }
+
+    .shape-cluster { display: grid; gap: 18px; align-content: center; min-height: 100%; }
+    .shape-card {
+      border-radius: 28px; padding: 22px; color: var(--white);
+      box-shadow: 0 14px 28px rgba(85,83,81,0.12);
+      transition: transform var(--transition-med), box-shadow var(--transition-med);
+      position: relative; overflow: hidden;
+    }
+    .shape-card::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(130deg, rgba(255,255,255,0.18), transparent 55%);
+      opacity: 0; transition: opacity var(--transition-med);
+    }
+    .shape-card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px rgba(85,83,81,0.18); }
+    .shape-card:hover::after { opacity: 1; }
+    .shape-card h3 { margin: 8px 0 6px; }
+    .shape-card.mint { background: linear-gradient(145deg, #73d4dc, #4ea6ae); }
+    .shape-card.orange { background: linear-gradient(145deg, #ffc56f, #f29e21); }
+    .shape-card.berry { background: linear-gradient(145deg, #ec469f, #c00f71); }
+
+    .stats-grid, .feature-grid, .lesson-grid, .activity-grid {
+      display: grid; gap: 18px;
+    }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .feature-grid, .lesson-grid { grid-template-columns: repeat(3, 1fr); }
+    .activity-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .stat-card, .feature-card, .lesson-card { padding: 24px; }
+    .stat-card { position: relative; overflow: hidden; }
+    .stat-card strong { font-size: 2.6rem; display: block; color: var(--berry); line-height: 1.1; }
+    .stat-label {
+      display: block; margin-bottom: 12px;
+      text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+    .stat-icon {
+      width: 44px; height: 44px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: rgba(108, 187, 193, 0.18);
+      color: var(--mint-deep);
+      margin-bottom: 14px;
+    }
+    .stat-icon svg { width: 22px; height: 22px; stroke-width: 2; fill: none; stroke: currentColor; }
+    .stat-card:nth-child(2) .stat-icon { background: rgba(242, 158, 33, 0.18); color: #b36c12; }
+    .stat-card:nth-child(3) .stat-icon { background: rgba(212, 14, 122, 0.14); color: var(--berry-deep); }
+
+    .pill {
+      display: inline-flex; align-items: center; border-radius: 999px;
+      padding: 8px 12px; background: rgba(242,158,33,0.16);
+      font-size: 0.9rem; font-weight: 600;
+    }
+
+    .section-header {
+      display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px;
+    }
+    .section-header h2 { font-size: clamp(1.8rem, 3vw, 3rem); margin: 0; }
+
+    .search-panel { padding: 26px; }
+    .search-box {
+      width: 100%; border: 1px solid rgba(85,83,81,0.12); border-radius: 18px;
+      padding: 16px 18px; font: inherit; background: var(--white);
+    }
+    .filter-row { margin-top: 16px; }
+    .filter-chip {
+      border-radius: 999px; padding: 10px 16px; font-weight: 600;
+      background: rgba(85,83,81,0.08);
+    }
+    .filter-chip.is-active { background: var(--ink); color: var(--white); }
+
+    .goal-list { padding-left: 20px; line-height: 1.7; }
+    .lesson-card { position: relative; overflow: hidden; }
+    .lesson-card.is-completed { border-color: rgba(108, 187, 193, 0.55); }
+    .lesson-card.is-completed::after {
+      content: "✓ Done";
+      position: absolute; top: 18px; right: -44px;
+      transform: rotate(45deg);
+      background: var(--gradient-mint); color: var(--white);
+      padding: 6px 44px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(79,160,167,0.3);
+    }
+    .lesson-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .challenge-box {
+      margin-top: 18px; padding: 16px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(108,187,193,0.14), rgba(255,255,255,0.8));
+    }
+    .challenge-box span { font-weight: 700; }
+
+    .lesson-actions .ghost-button.is-saved {
+      background: rgba(212, 14, 122, 0.12);
+      color: var(--berry-deep);
+      box-shadow: inset 0 0 0 1px rgba(212, 14, 122, 0.35);
+    }
+    .lesson-actions svg { width: 16px; height: 16px; stroke-width: 2; fill: none; stroke: currentColor; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 36px 24px; text-align: center;
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,0.85);
+      border: 1px dashed rgba(85,83,81,0.2);
+    }
+    .empty-state svg { width: 56px; height: 56px; margin: 0 auto 12px; stroke: var(--mint-deep); fill: none; stroke-width: 1.6; }
+    .empty-state h3 { margin: 0 0 6px; }
+    .empty-state p { margin: 0; color: var(--ink-soft); }
+
+    .quiz-options { display: grid; gap: 12px; }
+    .quiz-option {
+      text-align: left; border-radius: 18px; justify-content: flex-start;
+      padding: 14px 18px;
+    }
+    .quiz-option.is-correct {
+      background: rgba(108,187,193,0.24);
+      box-shadow: inset 0 0 0 2px var(--mint-deep);
+      color: var(--ink);
+    }
+    .quiz-option.is-wrong {
+      background: rgba(212,14,122,0.14);
+      box-shadow: inset 0 0 0 2px var(--berry);
+      color: var(--berry-deep);
+    }
+    .quiz-feedback {
+      margin-top: 18px; padding: 14px 16px; border-radius: 18px;
+      background: rgba(85,83,81,0.08);
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+    .quiz-feedback.success { background: rgba(108,187,193,0.2); color: var(--ink); }
+    .quiz-feedback.error { background: rgba(212,14,122,0.14); color: var(--berry-deep); }
+
+    .color-game-layout { display: grid; gap: 18px; }
+    .slider-label { display: grid; gap: 10px; margin: 14px 0; font-weight: 600; }
+    .slider-label > span {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    }
+    .slider-value {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(108, 187, 193, 0.14);
+      min-width: 58px; text-align: center;
+    }
+    .slider-label input[type="range"] { accent-color: var(--berry); }
+    .color-samples { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .color-swatch {
+      padding: 16px; border-radius: 22px; background: rgba(85,83,81,0.05);
+    }
+    .swatch-fill { margin-top: 12px; border-radius: 18px; height: 96px; }
+
+    .learner-panel {
+      display: flex; justify-content: space-between; align-items: center; gap: 18px;
+      padding: 24px;
+    }
+
+    .auth-modal {
+      position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
+      padding: 20px; background: rgba(85,83,81,0.42); backdrop-filter: blur(10px);
+      animation: backdrop-in 240ms var(--ease);
+    }
+    .auth-modal[hidden] { display: none !important; }
+    .auth-dialog {
+      width: min(560px, 100%); padding: 28px; border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(232,238,238,0.96));
+      border: 1px solid rgba(85,83,81,0.08); box-shadow: 0 24px 60px rgba(85,83,81,0.24);
+      position: relative;
+      animation: modal-in 320ms var(--ease-spring);
+    }
+    @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modal-in {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to   { opacity: 1; transform: none; }
+    }
+    .auth-close {
+      position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
+      border: 0; border-radius: 999px; background: rgba(85,83,81,0.08);
+      color: var(--ink); font: inherit; font-size: 1.4rem; cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+    .auth-close:hover { background: rgba(85,83,81,0.14); transform: rotate(90deg); }
+    .auth-form { display: grid; gap: 14px; }
+    .auth-form label { display: grid; gap: 8px; font-weight: 600; }
+    .auth-form input, .auth-form select {
+      width: 100%; padding: 14px 16px; border-radius: 18px;
+      border: 1px solid rgba(85,83,81,0.14); background: var(--white); font: inherit; color: var(--ink);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .auth-form input:focus, .auth-form select:focus {
+      border-color: var(--mint); box-shadow: 0 0 0 4px rgba(108,187,193,0.22);
+      outline: none;
+    }
+    .password-field { position: relative; }
+    .password-field input { padding-right: 54px; }
+    .password-toggle {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px; border: 0; border-radius: 12px;
+      background: transparent; cursor: pointer; color: var(--ink-soft);
+      display: grid; place-items: center;
+    }
+    .password-toggle:hover { background: rgba(85,83,81,0.08); color: var(--ink); }
+    .password-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .auth-feedback {
+      margin: 0; padding: 14px 16px; border-radius: 18px;
+      background: rgba(108,187,193,0.16);
+    }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    .toast-stack {
+      position: fixed; bottom: 22px; right: 22px; z-index: 80;
+      display: flex; flex-direction: column; gap: 10px;
+      pointer-events: none;
+      max-width: min(360px, calc(100% - 32px));
+    }
+    .toast {
+      pointer-events: auto;
+      padding: 14px 18px; border-radius: 16px;
+      background: rgba(85, 83, 81, 0.94);
+      color: var(--white); font-weight: 600; font-size: 0.95rem;
+      box-shadow: 0 14px 30px rgba(85,83,81,0.22);
+      display: flex; align-items: center; gap: 10px;
+      animation: toast-in 320ms var(--ease-spring);
+    }
+    .toast.success { background: linear-gradient(135deg, #4FA0A7, #6CBBC1); }
+    .toast.error   { background: linear-gradient(135deg, var(--berry), #ef5a9f); }
+    .toast.is-leaving { animation: toast-out 260ms var(--ease) forwards; }
+    .toast svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes toast-out {
+      to { opacity: 0; transform: translateY(8px) scale(0.98); }
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding: 42px 0 32px;
+      color: rgba(85,83,81,0.9);
+      border-top: 1px solid rgba(85,83,81,0.1);
+      background:
+        radial-gradient(circle at 10% 120%, rgba(108,187,193,0.14), transparent 40%),
+        radial-gradient(circle at 90% 0%, rgba(242,158,33,0.12), transparent 35%);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(85,83,81,0.1);
+    }
+    .footer-grid h4 {
+      margin: 0 0 10px; font-family: var(--heading-font);
+      font-size: 0.88rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink);
+    }
+    .footer-grid p, .footer-grid li { line-height: 1.7; font-size: 0.95rem; color: var(--ink-soft); margin: 0; }
+    .footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+    .footer-grid a { color: var(--ink); border-bottom: 1px solid transparent; transition: border-color var(--transition-fast), color var(--transition-fast); }
+    .footer-grid a:hover { color: var(--berry-deep); border-bottom-color: currentColor; }
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 0.86rem; color: var(--ink-soft);
+    }
+    @media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr; gap: 22px; } }
+    .logo-caption { font-size: 0.92rem; color: rgba(85,83,81,0.76); }
+
+    @media (max-width: 940px) {
+      .hero-grid, .split-grid, .spotlight-grid, .activity-grid, .feature-grid, .lesson-grid, .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-row {
+        padding: 14px 0;
+        display: grid;
+        grid-template-columns: auto auto;
+        align-items: center;
+        gap: 12px;
+      }
+      .learner-panel { flex-direction: column; align-items: flex-start; }
+
+      .nav-toggle { display: inline-flex; justify-self: end; }
+      .main-nav {
+        grid-column: 1 / -1;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 8px 4px 0;
+        display: none;
+      }
+      .main-nav.is-open { display: flex; }
+      .main-nav button { justify-content: flex-start; width: 100%; }
+      .main-nav button.active::after { left: 14px; right: auto; width: 26px; bottom: 6px; }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { width: min(var(--max-width), calc(100% - 20px)); }
+      .hero { padding-top: 32px; }
+      .hero-copy, .panel, .feature-card, .lesson-card, .activity-panel, .stat-card, .search-panel {
+        padding: 20px; border-radius: 24px;
+      }
+      .hero h1 { font-size: 2.6rem; }
+      .color-samples { grid-template-columns: 1fr; }
+      .auth-dialog { padding: 22px; border-radius: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-shell header-row">
+      <a class="brand-lockup" href="#" aria-label="designation home" data-view-target="home">
+        <span class="brand-wordmark">desig<span>nation</span></span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
+        <button class="active" data-view-target="home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          Home
+        </button>
+        <button data-view-target="learning">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h11v16H6a2 2 0 0 0-2 2V5Z"/><path d="M9 7h6M9 11h6"/></svg>
+          Learning
+        </button>
+        <button data-view-target="activities">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 3-6 3V9Z"/></svg>
+          Activities
+        </button>
+        <button class="ghost-button nav-auth-button" type="button" data-auth-trigger>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>
+          Login
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page-view active">
+      <section class="hero">
+        <div class="page-shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Let's Go</p>
+            <h1>Start your <span>design journey</span> with confidence.</h1>
+            <p>designation is a playful, beginner-first learning space for curious students, aspiring creators, and anyone ready to understand design without feeling overwhelmed.</p>
+            <p>Welcome, <strong data-learner-name>future designer</strong>.</p>
+            <p class="logo-caption">Typography uses HK Modular for headings and Poppins for body text to follow your branding.</p>
+            <div class="cta-row">
+              <button class="primary-button" data-view-target="learning">Explore Concepts</button>
+              <button class="ghost-button" data-view-target="activities">Play Activities</button>
+            </div>
+            <div class="meta-row" style="margin-top:20px;">
+              <span class="pill">Beginner Friendly</span>
+              <span class="pill">Interactive Learning</span>
+              <span class="pill">Track Progress</span>
+            </div>
+          </div>
+
+          <aside class="panel">
+            <div class="shape-cluster">
+              <article class="shape-card mint">
+                <p class="eyebrow" style="color:white;">Quick Win</p>
+                <h3>Learn one idea at a time</h3>
+                <p>Short, visual lessons designed for curious beginners.</p>
+              </article>
+              <article class="shape-card berry">
+                <p class="eyebrow" style="color:white;">Build Taste</p>
+                <h3>See why design works</h3>
+                <p>Understand color, typography, layout, and design thinking.</p>
+              </article>
+              <article class="shape-card orange">
+                <p class="eyebrow" style="color:white;">Try It Live</p>
+                <h3>Practice with mini-games</h3>
+                <p>Test yourself through quizzes and playful visual challenges.</p>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="page-shell">
+          <div class="panel learner-panel">
+            <div>
+              <p class="eyebrow">Learner Profile</p>
+              <h2 data-profile-name>Guest learner</h2>
+              <p data-profile-meta>Create a learner profile to save your progress.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="page-shell">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Progress Pulse</p>
+              <h2>Grow at your own pace</h2>
+            </div>
+            <p>Save topics, complete lessons, and build momentum every time you return.</p>
+          </div>
+          <div class="stats-grid" data-progress-stats></div>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="page-shell">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Featured Tracks</p>
+              <h2>Start with beginner essentials</h2>
+            </div>
+            <button class="ghost-button" data-view-target="learning">See All Lessons</button>
+          </div>
+          <div class="feature-grid" data-featured-lessons></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="learning" class="page-view">
+      <main class="section">
+        <div class="page-shell">
+          <div class="split-grid">
+            <section class="panel">
+              <p class="eyebrow">Explore Concepts</p>
+              <h1 style="font-size: clamp(2.4rem, 4vw, 4.3rem); margin: 0 0 12px;">Learning design is now as easy as pie.</h1>
+              <p>Browse short lessons built around the principles of design, the elements of design, and other basic concepts that every beginner should understand first.</p>
+            </section>
+            <aside class="panel">
+              <p class="eyebrow">Learning Rhythm</p>
+              <h3>How this page works</h3>
+              <ul class="goal-list">
+                <li>Search across principles of design, elements of design, and basic concepts</li>
+                <li>Save lessons that feel interesting</li>
+                <li>Mark completed lessons to build momentum</li>
+                <li>Use mini challenges to move from reading to doing</li>
+              </ul>
+            </aside>
+          </div>
+
+          <section class="section">
+            <div class="panel search-panel">
+              <label for="lesson-search" class="eyebrow">Search</label>
+              <input id="lesson-search" class="search-box" type="search" placeholder="Search concepts, topics, or categories..." data-lesson-search>
+              <div class="filter-row">
+                <button class="filter-chip is-active" data-filter="All">All</button>
+                <button class="filter-chip" data-filter="Foundations">Foundations</button>
+                <button class="filter-chip" data-filter="Principles of Design">Principles of Design</button>
+                <button class="filter-chip" data-filter="Basic Concepts">Basic Concepts</button>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <div class="lesson-grid" data-lesson-grid></div>
+          </section>
+        </div>
+      </main>
+    </section>
+
+    <section id="activities" class="page-view">
+      <main class="section">
+        <div class="page-shell">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Interactive Zone</p>
+              <h1 style="font-size: clamp(2.4rem, 4vw, 4.3rem); margin: 0;">Learn with ease, play with purpose.</h1>
+            </div>
+            <p>Short games help beginners test principles of design, elements of design, and core concepts immediately.</p>
+          </div>
+
+          <div class="activity-grid">
+            <section class="activity-panel" data-quiz-root></section>
+            <section class="activity-panel" data-color-game></section>
+            <section class="activity-panel" data-balance-game></section>
+            <section class="activity-panel" data-hierarchy-game></section>
+            <section class="activity-panel" data-typography-game></section>
+            <section class="activity-panel" data-whitespace-game></section>
+            <section class="activity-panel" data-contrast-game></section>
+          </div>
+        </div>
+      </main>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page-shell">
+      <div class="footer-grid">
+        <div>
+          <h4>designation</h4>
+          <p>A playful, beginner-first learning space for curious students and anyone ready to understand design without feeling overwhelmed.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#" data-view-target="home">Home</a></li>
+            <li><a href="#" data-view-target="learning">Learning</a></li>
+            <li><a href="#" data-view-target="activities">Activities</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Credits</h4>
+          <p>Headings use <strong>HK Modular</strong>. Fonts made from <a href="http://www.onlinewebfonts.com" rel="noopener" target="_blank">Web Fonts</a> are licensed by CC BY 4.0. Body text is <strong>Poppins</strong> via Google Fonts.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-current-year>2026</span> designation &middot; Built for learners who want clarity, creativity, and a confident first step.</p>
+        <p>Assignment-2 &middot; Principles of Web Development</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" data-toast-stack aria-live="polite" aria-atomic="false"></div>
+
+  <div class="auth-modal" data-auth-modal hidden>
+    <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" type="button" aria-label="Close login form" data-auth-close>&times;</button>
+      <p class="eyebrow">Join designation</p>
+      <h2 id="auth-title">Create your learner login</h2>
+      <p>Enter your details to save progress and personalize your design learning journey.</p>
+      <form class="auth-form" data-auth-form>
+        <label>Full name
+          <input type="text" name="name" placeholder="Enter your name" required>
+        </label>
+        <label>Email address
+          <input type="email" name="email" placeholder="Enter your email" required>
+        </label>
+        <label>Experience level
+          <select name="experience" required>
+            <option value="">Choose your level</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Exploring">Exploring</option>
+            <option value="Self-taught">Self-taught</option>
+          </select>
+        </label>
+        <label>Password
+          <div class="password-field">
+            <input type="password" name="password" placeholder="Create a password" required autocomplete="new-password">
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false">
+              <svg data-eye-open viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg data-eye-shut viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M3 3l18 18"/><path d="M10.6 6.2A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6"/><path d="M6.4 6.6A17 17 0 0 0 2 12s3.5 6 10 6a9 9 0 0 0 4.5-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button>
+          </div>
+        </label>
+        <div class="auth-actions">
+          <button class="primary-button" type="submit">Continue</button>
+          <button class="ghost-button" type="button" data-sign-out>Clear Data</button>
+        </div>
+        <p class="auth-feedback" data-auth-feedback>Click Continue after entering your password to save your login details in this browser for this website demo.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const learningTracks = [
+      { id:"elements-line-shape", title:"Elements: Line and Shape", category:"Foundations", level:"Beginner", duration:"10 min", summary:"Learn how line and shape create structure, direction, and mood in a design.", goals:["Identify geometric and organic shapes","Understand how line guides the eye","Use shape to organize visual information"], challenge:"Sketch a poster layout using only lines and simple shapes." },
+      { id:"elements-color-texture", title:"Elements: Color and Texture", category:"Foundations", level:"Beginner", duration:"12 min", summary:"Explore how color and texture influence feeling, emphasis, and visual interest.", goals:["Recognize how color affects mood","Understand tactile and visual texture","Use contrast to create emphasis"], challenge:"Create a moodboard using one dominant color and two supporting textures." },
+      { id:"principles-balance", title:"Principles: Balance", category:"Principles of Design", level:"Beginner", duration:"11 min", summary:"Understand symmetrical, asymmetrical, and radial balance in compositions.", goals:["Spot balanced and unbalanced layouts","Use size and placement to distribute visual weight","Compare symmetrical and asymmetrical arrangements"], challenge:"Rearrange content blocks to make a landing page feel visually stable." },
+      { id:"principles-contrast-emphasis", title:"Principles: Contrast and Emphasis", category:"Principles of Design", level:"Beginner", duration:"13 min", summary:"Learn how contrast creates focus and helps viewers notice the most important part first.", goals:["Use difference in size, color, and weight","Create one clear focal point","Avoid making everything equally loud"], challenge:"Improve a poster headline so the viewer notices it immediately." },
+      { id:"principles-rhythm-movement", title:"Principles: Rhythm and Movement", category:"Principles of Design", level:"Beginner", duration:"9 min", summary:"Discover how repetition, spacing, and direction create flow across a layout.", goals:["Recognize repeated visual patterns","Guide the eye from one point to another","Use spacing to control pacing"], challenge:"Design a scrolling social post sequence that feels connected and smooth." },
+      { id:"unity-hierarchy-space", title:"Unity, Hierarchy, and Space", category:"Basic Concepts", level:"Beginner", duration:"14 min", summary:"Build clear layouts using grouping, visual order, and intentional whitespace.", goals:["Group related items to improve clarity","Set up strong visual hierarchy","Use whitespace without making the design feel empty"], challenge:"Rework a crowded flyer so it feels more unified and easy to scan." },
+      { id:"typography-basics", title:"Typography Basics", category:"Basic Concepts", level:"Beginner", duration:"10 min", summary:"Learn how font choice, size, spacing, and alignment shape readability.", goals:["Differentiate heading and body text roles","Use spacing to improve reading comfort","Create a simple type hierarchy"], challenge:"Restyle a workshop announcement using only type." },
+      { id:"layout-grid-basics", title:"Layout and Grid Basics", category:"Basic Concepts", level:"Beginner", duration:"12 min", summary:"Use alignment and grid thinking to make beginner layouts feel organized.", goals:["Understand alignment and consistency","Use simple grid divisions","Spot clutter caused by weak spacing"], challenge:"Organize a small homepage section with a clean grid." }
+    ];
+
+    const quizQuestions = [
+      { prompt:"Which of these is a principle of design?", options:["Balance","Hex code","Prototype file","Screenshot resolution"], answer:0, insight:"Balance is a core principle of design used to distribute visual weight." },
+      { prompt:"Which of these is an element of design?", options:["Texture","Audience persona","Animation speed","User journey"], answer:0, insight:"Texture is one of the visual elements designers use to create feel and depth." },
+      { prompt:"What does contrast help a designer do most clearly?", options:["Create focus","Remove alignment","Avoid hierarchy","Make everything blend in"], answer:0, insight:"Contrast helps viewers notice what matters first." },
+      { prompt:"Which choice best describes whitespace?", options:["Unused space that improves clarity","A background color only","A page without content","A font style"], answer:0, insight:"Whitespace gives content room to breathe and makes layouts easier to read." },
+      { prompt:"If one side of a layout feels heavier than the other, which principle needs attention?", options:["Balance","Texture","Line","Typography"], answer:0, insight:"Balance helps distribute visual weight so a design feels stable." }
+    ];
+
+    const balanceChallenges = [
+      { prompt:"Which layout feels the most balanced for a simple event poster?", options:["A centered headline with evenly spaced details underneath","All content pushed into the top-left corner","A huge image on one side with tiny unreadable text on the other"], answer:0, insight:"Balanced layouts distribute visual weight so the page feels steady and readable." },
+      { prompt:"Which arrangement shows asymmetrical balance?", options:["Two identical shapes placed evenly on both sides","One large block balanced by two smaller blocks","Every element stacked on one edge"], answer:1, insight:"Asymmetrical balance uses different elements that still feel visually even." }
+    ];
+
+    const hierarchyChallenges = [
+      { prompt:"For a workshop poster, what should a viewer notice first?", options:["Event title","Tiny footer note","Legal disclaimer"], answer:0, insight:"Strong hierarchy brings the most important content forward first." },
+      { prompt:"Which change improves hierarchy most on a homepage hero section?", options:["Make the main heading larger than the supporting text","Use the same size for every line","Hide the call-to-action button"], answer:0, insight:"Size and emphasis help users scan and understand what matters first." }
+    ];
+
+    const typographyChallenges = [
+      { prompt:"Which typography choice is best for body text in a beginner learning app?", options:["A clean, readable font with comfortable spacing","An ultra-decorative display font in all caps","Three different fonts inside one paragraph"], answer:0, insight:"Body text should prioritize readability so learners can focus on content." },
+      { prompt:"What usually creates stronger type hierarchy?", options:["A larger heading and smaller supporting text","The exact same size for every line","Random font sizes without a pattern"], answer:0, insight:"Clear differences in size help readers understand what comes first." }
+    ];
+
+    const whitespaceChallenges = [
+      { prompt:"Which layout uses whitespace more effectively?", options:["Content grouped with breathing room between sections","Every element packed tightly together","Text touching the edges of every card"], answer:0, insight:"Whitespace improves clarity by separating groups and reducing clutter." },
+      { prompt:"Why is whitespace useful in design?", options:["It makes content easier to scan","It removes the need for hierarchy","It always means the design is unfinished"], answer:0, insight:"Whitespace guides attention and gives important content room to stand out." }
+    ];
+
+    const contrastChallenges = [
+      { prompt:"Which choice creates the strongest contrast for a call-to-action button?", options:["A bright accent button on a light neutral background","A pale gray button on a pale gray background","A button the same color as the section behind it"], answer:0, insight:"Contrast helps key actions stand out so users can notice them quickly." },
+      { prompt:"What kind of contrast can create emphasis in a poster?", options:["Differences in size, color, or weight","Keeping every element almost identical","Hiding the main headline"], answer:0, insight:"Strong contrast creates focal points and makes the message easier to understand." }
+    ];
+
+    const colorChallenges = [
+      { name:"Sunrise", target:"#F29E21", hint:"Warm, bold, and energetic." },
+      { name:"Studio Pop", target:"#D40E7A", hint:"A vivid accent for expressive brands." },
+      { name:"Calm Flow", target:"#6CBBC1", hint:"Fresh, balanced, and approachable." }
+    ];
+
+    const savedLessonsKey = "designation-saved-lessons";
+    const completedLessonsKey = "designation-completed-lessons";
+    const learnerProfileKey = "designation-learner-profile";
+    let profileCache = null;
+
+    function readStore(key) {
+      try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; }
+    }
+    function writeStore(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+    function toggleStoredId(key, id) {
+      const current = new Set(readStore(key));
+      current.has(id) ? current.delete(id) : current.add(id);
+      const next = [...current];
+      writeStore(key, next);
+      return next;
+    }
+
+    function readProfile() {
+      if (profileCache) return profileCache;
+      try {
+        profileCache = JSON.parse(localStorage.getItem(learnerProfileKey)) || null;
+        return profileCache;
+      } catch {
+        try {
+          profileCache = JSON.parse(sessionStorage.getItem(learnerProfileKey)) || null;
+          return profileCache;
+        } catch {
+          return profileCache;
+        }
+      }
+    }
+    function writeProfile(profile) {
+      profileCache = profile;
+      try { localStorage.setItem(learnerProfileKey, JSON.stringify(profile)); }
+      catch {
+        try { sessionStorage.setItem(learnerProfileKey, JSON.stringify(profile)); } catch {}
+      }
+    }
+    function clearProfile() {
+      profileCache = null;
+      try { localStorage.removeItem(learnerProfileKey); } catch {}
+      try { sessionStorage.removeItem(learnerProfileKey); } catch {}
+    }
+
+    function showView(id) {
+      document.querySelectorAll(".page-view").forEach((view) => {
+        view.classList.toggle("active", view.id === id);
+      });
+      document.querySelectorAll(".main-nav [data-view-target]").forEach((button) => {
+        const isActive = button.dataset.viewTarget === id;
+        button.classList.toggle("active", isActive);
+        if (isActive) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+      const nav = document.getElementById("primary-nav");
+      const toggle = document.querySelector("[data-nav-toggle]");
+      if (nav && nav.classList.contains("is-open")) {
+        nav.classList.remove("is-open");
+        toggle?.setAttribute("aria-expanded", "false");
+      }
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    }
+
+    function prefersReducedMotion() {
+      return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    const toastIcons = {
+      success: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>`,
+      error:   `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>`,
+      info:    `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>`
+    };
+
+    function showToast(message, variant = "info") {
+      const stack = document.querySelector("[data-toast-stack]");
+      if (!stack) return;
+      const toast = document.createElement("div");
+      toast.className = `toast ${variant}`;
+      toast.setAttribute("role", variant === "error" ? "alert" : "status");
+      toast.innerHTML = `${toastIcons[variant] || toastIcons.info}<span>${message}</span>`;
+      stack.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add("is-leaving");
+        toast.addEventListener("animationend", () => toast.remove(), { once: true });
+      }, 2400);
+    }
+
+    function initReveal() {
+      const items = document.querySelectorAll(".reveal");
+      if (!items.length) return;
+      if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -60px 0px", threshold: 0.12 });
+      items.forEach((el) => io.observe(el));
+    }
+
+    function bindNavToggle() {
+      const toggle = document.querySelector("[data-nav-toggle]");
+      const nav = document.getElementById("primary-nav");
+      if (!toggle || !nav) return;
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    const statIcons = {
+      saved: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1Z"/></svg>`,
+      completed: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>`,
+      streak: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 5 6 11a6 6 0 1 1-12 0c0-3 2-5 2-5s1 2 3 2c0-4 1-8 1-8Z"/></svg>`
+    };
+
+    function animateCount(el, to) {
+      if (!el) return;
+      if (prefersReducedMotion()) { el.textContent = String(to); return; }
+      const duration = 700;
+      const start = performance.now();
+      const from = 0;
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = String(Math.round(from + (to - from) * eased));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    function renderStats() {
+      const statsRoot = document.querySelector("[data-progress-stats]");
+      if (!statsRoot) return;
+      const saved = readStore(savedLessonsKey).length;
+      const completed = readStore(completedLessonsKey).length;
+      const streak = Math.max(1, completed + saved);
+      statsRoot.innerHTML = `
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true">${statIcons.saved}</div>
+          <span class="stat-label">Saved Topics</span>
+          <strong data-count-to="${saved}">0</strong>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true">${statIcons.completed}</div>
+          <span class="stat-label">Completed Lessons</span>
+          <strong data-count-to="${completed}">0</strong>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" aria-hidden="true">${statIcons.streak}</div>
+          <span class="stat-label">Learning Streak</span>
+          <strong data-count-to="${streak}">0</strong>
+        </div>
+      `;
+      statsRoot.querySelectorAll("[data-count-to]").forEach((el) => {
+        animateCount(el, Number(el.dataset.countTo));
+      });
+    }
+
+    function renderLearnerProfile() {
+      const profile = readProfile();
+      document.querySelectorAll("[data-auth-trigger]").forEach((button) => {
+        button.textContent = profile ? "Profile" : "Login";
+      });
+      const profileName = document.querySelector("[data-profile-name]");
+      const profileMeta = document.querySelector("[data-profile-meta]");
+      const welcomeName = document.querySelector("[data-learner-name]");
+      if (profileName) profileName.textContent = profile ? profile.name : "Guest learner";
+      if (profileMeta) profileMeta.textContent = profile ? `${profile.email} | ${profile.experience}` : "Create a learner profile to save your progress.";
+      if (welcomeName) welcomeName.textContent = profile ? profile.name : "future designer";
+    }
+
+    function renderFeaturedCards() {
+      const root = document.querySelector("[data-featured-lessons]");
+      if (!root) return;
+      root.innerHTML = learningTracks.slice(0, 3).map((lesson) => `
+        <article class="feature-card">
+          <p class="eyebrow">${lesson.category}</p>
+          <h3>${lesson.title}</h3>
+          <p>${lesson.summary}</p>
+          <div class="pill-row">
+            <span class="pill">${lesson.level}</span>
+            <span class="pill">${lesson.duration}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderLessons() {
+      const root = document.querySelector("[data-lesson-grid]");
+      if (!root) return;
+      const searchValue = document.querySelector("[data-lesson-search]")?.value.toLowerCase() || "";
+      const activeFilter = document.querySelector("[data-filter].is-active")?.dataset.filter || "All";
+      const saved = new Set(readStore(savedLessonsKey));
+      const completed = new Set(readStore(completedLessonsKey));
+
+      const filtered = learningTracks.filter((lesson) => {
+        const haystack = `${lesson.title} ${lesson.summary} ${lesson.category}`.toLowerCase();
+        return haystack.includes(searchValue) && (activeFilter === "All" || lesson.category === activeFilter);
+      });
+
+      const heartFilled = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.7 2.5 6 6 6c2 0 3.2 1 4 2 .8-1 2-2 4-2 3.5 0 5.2 3.7 3.5 6.5C19 16.65 12 21 12 21Z"/></svg>`;
+      const heartOutline = `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-8.5C.8 9.7 2.5 6 6 6c2 0 3.2 1 4 2 .8-1 2-2 4-2 3.5 0 5.2 3.7 3.5 6.5C19 16.65 12 21 12 21Z"/></svg>`;
+      const checkIcon = `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>`;
+
+      root.innerHTML = filtered.length ? filtered.map((lesson) => {
+        const isSaved = saved.has(lesson.id);
+        const isDone = completed.has(lesson.id);
+        return `
+        <article class="lesson-card${isDone ? " is-completed" : ""}">
+          <div class="lesson-card-top">
+            <p class="eyebrow">${lesson.category}</p>
+            <span class="pill">${lesson.duration}</span>
+          </div>
+          <h3>${lesson.title}</h3>
+          <p>${lesson.summary}</p>
+          <ul class="goal-list">${lesson.goals.map((goal) => `<li>${goal}</li>`).join("")}</ul>
+          <div class="lesson-actions">
+            <button class="ghost-button${isSaved ? " is-saved" : ""}" data-save-lesson="${lesson.id}" aria-pressed="${isSaved}">
+              ${isSaved ? heartFilled : heartOutline}
+              ${isSaved ? "Saved" : "Save"}
+            </button>
+            <button class="primary-button" data-complete-lesson="${lesson.id}" aria-pressed="${isDone}">
+              ${checkIcon}
+              ${isDone ? "Completed" : "Mark Complete"}
+            </button>
+          </div>
+          <div class="challenge-box"><span>Mini challenge</span><p>${lesson.challenge}</p></div>
+        </article>`;
+      }).join("") : `
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <h3>No matching lessons</h3>
+          <p>Try a different keyword or clear the filter to see everything.</p>
+        </div>`;
+    }
+
+    function bindLearningEvents() {
+      document.querySelector("[data-lesson-search]")?.addEventListener("input", renderLessons);
+      document.querySelectorAll("[data-filter]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter]").forEach((node) => node.classList.remove("is-active"));
+          button.classList.add("is-active");
+          renderLessons();
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const saveButton = event.target.closest("[data-save-lesson]");
+        const completeButton = event.target.closest("[data-complete-lesson]");
+        const viewButton = event.target.closest("[data-view-target]");
+
+        if (viewButton) {
+          if (viewButton.tagName === "A") event.preventDefault();
+          showView(viewButton.dataset.viewTarget);
+        }
+        if (saveButton) {
+          const id = saveButton.dataset.saveLesson;
+          const next = toggleStoredId(savedLessonsKey, id);
+          const nowSaved = next.includes(id);
+          renderLessons();
+          renderStats();
+          showToast(nowSaved ? "Saved to your list" : "Removed from saved", nowSaved ? "success" : "info");
+        }
+        if (completeButton) {
+          const id = completeButton.dataset.completeLesson;
+          const next = toggleStoredId(completedLessonsKey, id);
+          const nowDone = next.includes(id);
+          renderLessons();
+          renderStats();
+          showToast(nowDone ? "Lesson marked complete" : "Marked as not done", nowDone ? "success" : "info");
+        }
+      });
+    }
+
+    function randomItem(items) {
+      return items[Math.floor(Math.random() * items.length)];
+    }
+
+    function renderChoiceGame(root, eyebrow, challengeSet) {
+      if (!root) return;
+      const challenge = randomItem(challengeSet);
+      root.innerHTML = `
+        <p class="eyebrow">${eyebrow}</p>
+        <h3>${challenge.prompt}</h3>
+        <div class="quiz-options">
+          ${challenge.options.map((option, index) => `<button class="quiz-option" data-choice-index="${index}">${option}</button>`).join("")}
+        </div>
+        <p class="quiz-feedback" data-choice-feedback aria-live="polite">Choose the option that feels strongest.</p>
+        <button class="ghost-button" type="button" data-refresh-game>New Prompt</button>
+      `;
+      const feedback = root.querySelector("[data-choice-feedback]");
+      const options = root.querySelectorAll("[data-choice-index]");
+      options.forEach((button) => {
+        button.addEventListener("click", () => {
+          const correct = Number(button.dataset.choiceIndex) === challenge.answer;
+          feedback.textContent = correct ? `Correct. ${challenge.insight}` : `Not quite. ${challenge.insight}`;
+          feedback.className = correct ? "quiz-feedback success" : "quiz-feedback error";
+          options.forEach((o) => o.classList.remove("is-correct", "is-wrong"));
+          button.classList.add(correct ? "is-correct" : "is-wrong");
+          if (!correct) {
+            options.forEach((o) => {
+              if (Number(o.dataset.choiceIndex) === challenge.answer) o.classList.add("is-correct");
+            });
+          }
+        });
+      });
+      root.querySelector("[data-refresh-game]")?.addEventListener("click", () => renderChoiceGame(root, eyebrow, challengeSet));
+    }
+
+    function startQuiz() {
+      const quizRoot = document.querySelector("[data-quiz-root]");
+      if (!quizRoot) return;
+      const question = randomItem(quizQuestions);
+      quizRoot.innerHTML = `
+        <p class="eyebrow">Random Concept Quiz</p>
+        <h3>${question.prompt}</h3>
+        <div class="quiz-options">
+          ${question.options.map((option, index) => `<button class="quiz-option" data-quiz-choice="${index}">${option}</button>`).join("")}
+        </div>
+        <p class="quiz-feedback" data-quiz-feedback aria-live="polite">Select the answer that feels strongest.</p>
+        <button class="ghost-button" type="button" data-refresh-quiz>New Question</button>
+      `;
+      const options = quizRoot.querySelectorAll("[data-quiz-choice]");
+      options.forEach((button) => {
+        button.addEventListener("click", () => {
+          const feedback = quizRoot.querySelector("[data-quiz-feedback]");
+          const correct = Number(button.dataset.quizChoice) === question.answer;
+          feedback.textContent = correct ? `Correct. ${question.insight}` : `Not quite. ${question.insight}`;
+          feedback.classList.toggle("success", correct);
+          feedback.classList.toggle("error", !correct);
+          options.forEach((o) => o.classList.remove("is-correct", "is-wrong"));
+          button.classList.add(correct ? "is-correct" : "is-wrong");
+          if (!correct) {
+            options.forEach((o) => {
+              if (Number(o.dataset.quizChoice) === question.answer) o.classList.add("is-correct");
+            });
+          }
+        });
+      });
+      quizRoot.querySelector("[data-refresh-quiz]")?.addEventListener("click", startQuiz);
+    }
+
+    function hexToHsl(hex) {
+      const clean = hex.replace("#", "");
+      const bigint = parseInt(clean, 16);
+      const r = ((bigint >> 16) & 255) / 255;
+      const g = ((bigint >> 8) & 255) / 255;
+      const b = (bigint & 255) / 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const delta = max - min;
+      const l = (max + min) / 2;
+      let h = 0;
+      let s = 0;
+      if (delta) {
+        s = delta / (1 - Math.abs(2 * l - 1));
+        if (max === r) h = ((g - b) / delta) % 6;
+        else if (max === g) h = (b - r) / delta + 2;
+        else h = (r - g) / delta + 4;
+        h = h * 60;
+        if (h < 0) h += 360;
+      }
+      return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function startColorChallenge() {
+      const root = document.querySelector("[data-color-game]");
+      if (!root) return;
+      let activeChallenge = randomItem(colorChallenges);
+
+      const render = () => {
+        const target = hexToHsl(activeChallenge.target);
+        root.innerHTML = `
+          <div class="color-game-layout">
+            <div>
+              <p class="eyebrow">Color Match</p>
+              <h3>${activeChallenge.name}</h3>
+              <p>${activeChallenge.hint}</p>
+              <label class="slider-label">
+                <span>Hue <strong class="slider-value" data-hue-value>180°</strong></span>
+                <input type="range" min="0" max="360" value="180" data-hue-slider aria-label="Hue in degrees">
+              </label>
+              <label class="slider-label">
+                <span>Saturation <strong class="slider-value" data-sat-value>75%</strong></span>
+                <input type="range" min="0" max="100" value="75" data-sat-slider aria-label="Saturation percent">
+              </label>
+              <label class="slider-label">
+                <span>Lightness <strong class="slider-value" data-lit-value>55%</strong></span>
+                <input type="range" min="0" max="100" value="55" data-lit-slider aria-label="Lightness percent">
+              </label>
+              <div class="color-samples">
+                <div class="color-swatch">
+                  <span>Target</span>
+                  <strong>${activeChallenge.target}</strong>
+                  <div class="swatch-fill" style="background:${activeChallenge.target}"></div>
+                </div>
+                <div class="color-swatch">
+                  <span>Your Mix</span>
+                  <strong data-live-color>hsl(180 75% 55%)</strong>
+                  <div class="swatch-fill" data-live-swatch style="background:hsl(180 75% 55%)"></div>
+                </div>
+              </div>
+              <p class="quiz-feedback" data-color-feedback aria-live="polite">Move the sliders to match hue, saturation, and lightness.</p>
+            </div>
+            <button class="ghost-button" data-new-color-challenge>Try Another Challenge</button>
+          </div>
+        `;
+        const hueSlider = root.querySelector("[data-hue-slider]");
+        const satSlider = root.querySelector("[data-sat-slider]");
+        const litSlider = root.querySelector("[data-lit-slider]");
+        const hueValue = root.querySelector("[data-hue-value]");
+        const satValue = root.querySelector("[data-sat-value]");
+        const litValue = root.querySelector("[data-lit-value]");
+        const liveColor = root.querySelector("[data-live-color]");
+        const liveSwatch = root.querySelector("[data-live-swatch]");
+        const feedback = root.querySelector("[data-color-feedback]");
+
+        const update = () => {
+          const h = Number(hueSlider.value);
+          const s = Number(satSlider.value);
+          const l = Number(litSlider.value);
+          const current = `hsl(${h} ${s}% ${l}%)`;
+          hueValue.textContent = `${h}°`;
+          satValue.textContent = `${s}%`;
+          litValue.textContent = `${l}%`;
+          liveColor.textContent = current;
+          liveSwatch.style.background = current;
+
+          const hueGap = Math.min(Math.abs(h - target.h), 360 - Math.abs(h - target.h));
+          const satGap = Math.abs(s - target.s);
+          const litGap = Math.abs(l - target.l);
+          const score = (hueGap / 3.6) + satGap + litGap;
+
+          const channelGaps = [
+            { name: "Hue", gap: hueGap / 3.6 },
+            { name: "Saturation", gap: satGap },
+            { name: "Lightness", gap: litGap }
+          ].sort((a, b) => b.gap - a.gap);
+          const weakest = channelGaps[0].name;
+
+          if (score <= 14) {
+            feedback.textContent = "Nice match. Hue, saturation, and lightness all feel very close.";
+            feedback.className = "quiz-feedback success";
+          } else if (score <= 40) {
+            feedback.textContent = `Close. Try nudging ${weakest} — that is the biggest gap from the target.`;
+            feedback.className = "quiz-feedback";
+          } else {
+            feedback.textContent = `Still exploring. ${weakest} is the furthest off — adjust that slider first.`;
+            feedback.className = "quiz-feedback error";
+          }
+        };
+        [hueSlider, satSlider, litSlider].forEach((el) => el.addEventListener("input", update));
+        update();
+        root.querySelector("[data-new-color-challenge]").addEventListener("click", () => {
+          activeChallenge = randomItem(colorChallenges);
+          render();
+        });
+      };
+      render();
+    }
+
+    function openAuthModal() {
+      const modal = document.querySelector("[data-auth-modal]");
+      if (!modal) return;
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+      const form = document.querySelector("[data-auth-form]");
+      const profile = readProfile();
+      if (form && profile) {
+        form.elements.name.value = profile.name || "";
+        form.elements.email.value = profile.email || "";
+        form.elements.experience.value = profile.experience || "";
+        form.elements.password.value = profile.password || "";
+      }
+    }
+    function closeAuthModal() {
+      const modal = document.querySelector("[data-auth-modal]");
+      if (!modal) return;
+      modal.hidden = true;
+      document.body.classList.remove("modal-open");
+    }
+
+    function bindAuthFlow() {
+      const form = document.querySelector("[data-auth-form]");
+      const feedback = document.querySelector("[data-auth-feedback]");
+      const signOut = document.querySelector("[data-sign-out]");
+
+      document.querySelectorAll("[data-auth-trigger]").forEach((button) => {
+        button.addEventListener("click", openAuthModal);
+      });
+      document.querySelectorAll("[data-auth-close]").forEach((button) => {
+        button.addEventListener("click", closeAuthModal);
+      });
+      document.querySelector("[data-auth-modal]")?.addEventListener("click", (event) => {
+        if (event.target.matches("[data-auth-modal]")) closeAuthModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeAuthModal();
+      });
+
+      form?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const name = String(formData.get("name") || "").trim();
+        const email = String(formData.get("email") || "").trim();
+        const experience = String(formData.get("experience") || "").trim();
+        const password = String(formData.get("password") || "").trim();
+        if (!name || !email || !experience || !password) {
+          if (feedback) feedback.textContent = "Please complete every field before continuing.";
+          return;
+        }
+        writeProfile({ name, email, experience, password, joinedAt: new Date().toISOString() });
+        renderLearnerProfile();
+        if (feedback) feedback.textContent = "Profile saved. Your learner data is now stored in this browser.";
+        closeAuthModal();
+        showToast(`Welcome, ${name.split(" ")[0]}`, "success");
+      });
+
+      signOut?.addEventListener("click", () => {
+        clearProfile();
+        renderLearnerProfile();
+        form?.reset();
+        closeAuthModal();
+        showToast("Cleared your learner data", "info");
+      });
+
+      document.querySelectorAll("[data-password-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const wrap = btn.closest(".password-field");
+          const input = wrap?.querySelector("input");
+          if (!input) return;
+          const open = input.type === "password";
+          input.type = open ? "text" : "password";
+          btn.setAttribute("aria-pressed", String(open));
+          btn.setAttribute("aria-label", open ? "Hide password" : "Show password");
+          const eyeOpen = btn.querySelector("[data-eye-open]");
+          const eyeShut = btn.querySelector("[data-eye-shut]");
+          if (eyeOpen && eyeShut) {
+            eyeOpen.style.display = open ? "none" : "block";
+            eyeShut.style.display = open ? "block" : "none";
+          }
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.querySelector("[data-current-year]");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      renderLearnerProfile();
+      renderStats();
+      renderFeaturedCards();
+      renderLessons();
+      bindLearningEvents();
+      bindNavToggle();
+      startQuiz();
+      startColorChallenge();
+      renderChoiceGame(document.querySelector("[data-balance-game]"), "Balance Builder", balanceChallenges);
+      renderChoiceGame(document.querySelector("[data-hierarchy-game]"), "Hierarchy Check", hierarchyChallenges);
+      renderChoiceGame(document.querySelector("[data-typography-game]"), "Type Match", typographyChallenges);
+      renderChoiceGame(document.querySelector("[data-whitespace-game]"), "Whitespace Spot", whitespaceChallenges);
+      renderChoiceGame(document.querySelector("[data-contrast-game]"), "Contrast Finder", contrastChallenges);
+      bindAuthFlow();
+      initReveal();
+
+      document.querySelectorAll(".footer a[data-view-target]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          showView(link.dataset.viewTarget);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Source font archive (fonts already extracted into fonts/)
+OnlineWebFonts_COM_*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
