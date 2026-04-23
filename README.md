@@ -2,7 +2,7 @@
 
 A playful, beginner-first design-learning website built for the **Principles of Web Development** end-term assignment (Option 2 — responsive, dynamic website).
 
-Single-file site (`manuwebsite.html`) with:
+Single-file site (`index.html`) with:
 
 - Home / Learning / Activities views (JS-routed, no reload)
 - Searchable, filterable lesson grid (Elements, Principles of Design, Basic Concepts)
@@ -17,7 +17,7 @@ Single-file site (`manuwebsite.html`) with:
 
 ## Run locally
 
-Just open `manuwebsite.html` in any modern browser. No server needed.
+Just open `index.html` in any modern browser. No server needed.
 
 ## Credits
 
